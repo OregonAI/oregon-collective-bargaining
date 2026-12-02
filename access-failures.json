@@ -2,22 +2,28 @@
   "schema_version": 1,
   "sources": [
     {
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "first_failed_at": "2026-11-01",
       "group": "lane",
       "id": "lane-afscme-physicians-cba-modifications"
     },
     {
-      "consecutive_failures": 1,
-      "first_failed_at": "2026-11-01",
-      "group": "state",
-      "id": "state-ospoa-oregon-state-police-officers-association-2007-2009"
-    },
-    {
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_failed_at": "2026-10-01",
       "group": "washington",
       "id": "washington-foppo-agreement-2022-2026"
+    },
+    {
+      "consecutive_failures": 1,
+      "first_failed_at": "2026-12-02",
+      "group": "washington",
+      "id": "washington-teamsters-2022-2026-agreement"
+    },
+    {
+      "consecutive_failures": 1,
+      "first_failed_at": "2026-12-02",
+      "group": "yamhill",
+      "id": "yamhill-2023-to-2026-ycea-cba"
     }
   ]
 }
