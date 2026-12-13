@@ -2,8 +2,9 @@
 corpus-toolkit#256); the corpus config names the pinned static model.
 
 These read the Dockerfile and the config as text. Nothing here builds an image; the proof
-that the lines work is a real `docker build`, recorded in the PR that introduced them. Copied
-from corpus-template's tests/test_image.py (PR #57), with the stale-claim guard added at the end.
+that the lines work is the real `docker build` of corpus-template#57, which this copies (no docker
+build was run in this repo). Copied from corpus-template's tests/test_image.py, with the stale-claim
+guard added at the end.
 """
 import json
 import re
@@ -166,7 +167,7 @@ class OneToolkitPinSite(unittest.TestCase):
 
 
 class NoStaleMountClaim(unittest.TestCase):
-    # Before #120 the index was built on a GPU machine and bind-mounted at _meta/embeddings.
+    # Before #120 the index was built outside the image and bind-mounted at _meta/embeddings.
     # The config and .gitignore said so; both are now false, and a config that still says it
     # sends the next reader to the wrong place.
     def test_config_does_not_describe_a_runtime_mount(self):

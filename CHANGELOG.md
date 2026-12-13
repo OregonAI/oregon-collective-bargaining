@@ -15,7 +15,7 @@ Repo-curation dates only — official effective dates live in frontmatter.
   index and the corpus disagree on document count. `_meta/corpus.yml` names `semantic_backend`,
   `semantic_model` (`minishlab/potion-retrieval-32M`) and `semantic_model_revision`. Queries need
   `CORPUS_SEMANTIC_ENCODER_URL` at run time; until the deployment sets it, search is keyword-only.
-  The index is no longer built on a GPU machine or mounted at `_meta/embeddings`.
+  The image ignores a runtime mount at `_meta/embeddings`; the cluster mount stays until #120 item 4.
   `tests/test_image_embeddings.py` pins all of it. No retrieval eval was added (the issue's item 1
   is not part of this change).
 
