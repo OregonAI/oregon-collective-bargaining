@@ -6,6 +6,19 @@ Repo-curation dates only — official effective dates live in frontmatter.
 
 ## [Unreleased]
 
+### Added
+- 2026-12-13 — The `Dockerfile` builds the semantic (vector) index in the image build (#120,
+  corpus-toolkit#256). Stage 1 fetches the pinned static model (`corpus-fetch-semantic-model`,
+  checked against `_meta/semantic-model.manifest.json`) and builds the index
+  (`corpus-build-semantic-index`); the serving image copies only `/embeddings`, sets
+  `CORPUS_EMBEDDINGS_DIR` and `CORPUS_SEMANTIC_DIR`, holds no model, and fails the build if the
+  index and the corpus disagree on document count. `_meta/corpus.yml` names `semantic_backend`,
+  `semantic_model` (`minishlab/potion-retrieval-32M`) and `semantic_model_revision`. Queries need
+  `CORPUS_SEMANTIC_ENCODER_URL` at run time; until the deployment sets it, search is keyword-only.
+  The index is no longer built on a GPU machine or mounted at `_meta/embeddings`.
+  `tests/test_image_embeddings.py` pins all of it. No retrieval eval was added (the issue's item 1
+  is not part of this change).
+
 ### Source-Updated
 - 2026-10-06 — `_meta/sources/state.yml` lists three newly posted **Oregon Public Defense
   Commission** 2025-2027 agreements (AFSCME: Administrative Services Division, Attorneys,
